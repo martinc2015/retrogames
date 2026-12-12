@@ -128,6 +128,12 @@
       background-image: linear-gradient(0deg, #0b091af7, #0b091aa6 36%, #0b091a08 80%), var(--cover), linear-gradient(145deg, var(--panel), #121329 86%);
       filter: none; transform: none;
     }
+    @media (pointer: coarse) {
+      /* Keep each illustrated title inside the short touch cards. */
+      .survivol { --art-position: 28% 14%; }
+      .chipdale { --art-position: 50% 10%; }
+      .snakes { --art-position: 50% 11%; }
+    }
     a::after { content: none; }
     .name { font-size: clamp(1.4rem, 6vw, 2.4rem); }
     .id { inset: 11px auto auto 12px; }
