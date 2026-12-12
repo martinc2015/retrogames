@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <defs>
+    <radialGradient id="bg"><stop stop-color="#403179"/><stop offset="1" stop-color="#111229"/></radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0v32" fill="none" stroke="#8884dc" stroke-opacity=".25"/></pattern>
+    <linearGradient id="trail" x1="0" y1="1" x2="1" y2="0" gradientUnits="objectBoundingBox"><stop stop-color="#fb88ce" stop-opacity="0"/><stop offset="1" stop-color="#ffb3e1" stop-opacity=".8"/></linearGradient>
+    <g id="brick"><path d="M4 5h76v27H4z" fill="#0a0b21"/><path d="M0 0h76v27H0z" fill="currentColor"/><path d="M2 2h72v4H2z" fill="white" opacity=".65"/><path d="M0 23h76v4H0z" fill="#10132c" opacity=".35"/></g>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h640v360H0z"/>
+  <path fill="url(#grid)" d="M0 0h640v360H0z"/>
+  <g fill="#afa7f5" opacity=".65"><circle cx="68" cy="69" r="2"/><circle cx="525" cy="52" r="1.6"/><circle cx="552" cy="171" r="2"/><circle cx="106" cy="213" r="2"/><circle cx="492" cy="255" r="1.8"/><circle cx="155" cy="304" r="1.4"/></g>
+  <g color="#ff88c4">
+    <use href="#brick" x="150" y="69"/><use href="#brick" x="238" y="69"/><use href="#brick" x="326" y="69"/><use href="#brick" x="414" y="69"/>
+  </g>
+  <g color="#aa94ff"><use href="#brick" x="194" y="109"/><use href="#brick" x="282" y="109"/><use href="#brick" x="370" y="109"/></g>
+  <g color="#73ddff"><use href="#brick" x="238" y="149"/><use href="#brick" x="326" y="149"/></g>
+  <path d="M292 275 378 191l14 9-82 83z" fill="url(#trail)"/>
+  <circle cx="388" cy="195" r="19" fill="#fff3a4" opacity=".15"/><circle cx="388" cy="195" r="11" fill="#fff1a3"/><circle cx="385" cy="192" r="4" fill="#fffbe8"/>
+  <path d="M252 283h136v21H252z" fill="#319e9d"/><path d="M252 279h136v18H252z" fill="#84ffda"/><path d="M258 281h124v4H258z" fill="#f0fffa"/>
+</svg>
