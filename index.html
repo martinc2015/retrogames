@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#111318">
-<meta name="retro-games-version" content="2.4">
+<meta name="retro-games-version" content="2.5">
 <title>Retro Games</title>
 <style>
   * { box-sizing: border-box; }
@@ -31,18 +31,13 @@
   .game:hover, .game:focus-visible { transform: translateY(-3px); border-color: #9dcaff; box-shadow: 0 10px 24px #0008; }
   .game:hover img, .game:focus-visible img { transform: scale(1.045); }
   :focus-visible { outline: 2px solid #a5cfff; }
-  @media (min-width: 1000px) {
-    .game:nth-child(5) { grid-column: 2 / span 2; }
-  }
   @media (max-width: 999px) {
     .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .game { grid-column: auto; }
-    .game:last-child { grid-column: 2; }
   }
   @media (max-width: 600px) {
     .grid { width: 96%; grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .game { aspect-ratio: 3/4; }
-    .game:last-child { grid-column: 1 / -1; width: calc((100% - 9px)/2); justify-self: center; }
   }
   @media (prefers-reduced-motion: reduce) {
     .game, .game img { transition: none; }
@@ -76,6 +71,9 @@
     </a>
     <a class="game" href="https://martinchess.pythonanywhere.com/" aria-label="Jugar ChessOpus">
       <img src="assets/library/chessopus.svg" alt="" width="420" height="560"><span class="play" aria-hidden="true"></span><span class="label"><span class="genre">Ajedrez</span><span class="name">ChessOpus</span></span>
+    </a>
+    <a class="game" href="memoria/" aria-label="Jugar Juego de Memoria">
+      <img src="assets/library/memoria.svg" alt="" width="420" height="560"><span class="play" aria-hidden="true"></span><span class="label"><span class="genre">Memoria</span><span class="name">Juego de Memoria</span></span>
     </a>
   </nav>
 </main>

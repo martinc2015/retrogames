@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juego de Memoria</title>
+    <style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #f0f4f4; /* Color de fondo general */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.app-container {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.top-bar {
+    background-color: #009688;
+    color: white;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+    gap: 12px;
+}
+
+.new-game-btn {
+    background-color: white;
+    color: #009688;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    transition: background-color 0.2s;
+}
+
+.new-game-btn:hover {
+    background-color: #e0e0e0;
+}
+
+.back-button {
+    display: inline-grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    text-decoration: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.game-container {
+    flex-grow: 1;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center; /* Centrar el tablero horizontalmente */
+}
+
+.game-board {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr); /* 5 columnas para pantallas anchas */
+    grid-template-rows: repeat(4, 1fr); /* 4 filas */
+    gap: 15px;
+    width: 100%;
+    max-width: max(270px, min(800px, calc((100dvh - 156px) * 1.25))); /* Ancho máximo para que no se estire demasiado */
+    aspect-ratio: 5 / 4; /* Relación de aspecto acorde a 5x4 */
+}
+
+.card {
+    background-color: transparent;
+    perspective: 1000px;
+    cursor: pointer;
+    border: 0;
+    min-width: 0;
+    min-height: 0;
+}
+
+.card:focus-visible { outline: 3px solid #172343; outline-offset: 2px; }
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+    border: 1px solid #333;
+    border-radius: 8px;
+    background-color: white;
+}
+
+.card.flipped .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card.matched .card-inner {
+    transform: rotateY(180deg);
+    border-color: #009688;
+    box-shadow: 0 0 5px #009688;
+}
+
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: clamp(1.35rem, min(6vw, 9dvh), 4.2rem);
+    border-radius: 8px;
+}
+
+.card-front {
+    background-color: #009688; /* Color del reverso de la carta (tapada) */
+    background-image: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,255,0.1) 10px, rgba(255,255,255,0.1) 20px);
+}
+
+.card-back {
+    background-color: white;
+    transform: rotateY(180deg);
+}
+
+.bottom-bar {
+    background-color: #009688;
+    height: 50px;
+    width: 100%;
+}
+
+/* Adaptación para dispositivos móviles */
+@media (max-width: 600px) {
+    body {
+        min-height: 100dvh;
+        overflow: hidden;
+    }
+
+    .app-container {
+        height: 100dvh; /* Toma en cuenta las barras del navegador móvil */
+        overflow: hidden;
+    }
+
+    .top-bar {
+        padding: 10px 15px;
+        flex-shrink: 0;
+    }
+
+    .game-container {
+        padding: 10px; /* Menos padding en pantalla chica */
+        flex: 1;
+        min-height: 0; /* Permite que el contenedor se ajuste sin desbordar */
+    }
+
+    .game-board {
+        grid-template-columns: repeat(4, 1fr); /* 4 columnas en móvil */
+        grid-template-rows: repeat(5, 1fr);    /* 5 filas en móvil */
+        aspect-ratio: auto;
+        width: 100%;
+        height: 100%;
+        max-height: 100%;
+        gap: 8px; /* Menor espacio entre cartas */
+    }
+
+    .card-front, .card-back {
+        font-size: clamp(1.35rem, min(11vw, 10dvh), 3.3rem); /* Emojis adaptados al nuevo tamaño */
+    }
+
+    .bottom-bar {
+        height: 35px;
+        flex-shrink: 0;
+    }
+}
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <header class="top-bar">
+            <a class="back-button" href="../" aria-label="Volver a Retro Games">‹</a>
+            <button id="new-game-btn" class="new-game-btn" type="button">Nuevo Juego</button>
+        </header>
+        
+        <main class="game-container">
+            <div id="game-board" class="game-board">
+                <!-- Las cartas se generarán mediante JS -->
+            </div>
+        </main>
+        
+        <footer class="bottom-bar"></footer>
+    </div>
+    <script>
+const board = document.getElementById('game-board');
+const newGameBtn = document.getElementById('new-game-btn');
+
+// Usaremos emojis como imágenes de momento para recrear los elementos de la imagen
+const cardItems = ['🎈', '☂️', '🍬', '🌀', '🍇', '🚗', '🐬', '☎️', '🧸', '🐎'];
+let cards = [...cardItems, ...cardItems]; // Duplicamos para tener 10 pares (20 cartas en total para 4x5)
+let hasFlippedCard = false;
+let lockBoard = false;
+let firstCard, secondCard;
+let matches = 0;
+let flipTimer = null;
+let winTimer = null;
+
+// Barajar las cartas
+function shuffle(array) {
+    for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+    }
+}
+
+// Función startTimer eliminada
+
+// Crear el tablero de juego
+function createBoard() {
+    shuffle(cards);
+    
+    cards.forEach((item, index) => {
+        const cardElement = document.createElement('button');
+        cardElement.type = 'button';
+        cardElement.setAttribute('aria-label', 'Carta ' + (index + 1) + ', tapada');
+        cardElement.classList.add('card');
+        cardElement.dataset.name = item;
+
+        cardElement.innerHTML = `
+            <span class="card-inner" style="display:block" aria-hidden="true">
+                <span class="card-front"></span>
+                <span class="card-back">${item}</span>
+            </span>
+        `;
+        
+        cardElement.addEventListener('click', flipCard);
+        board.appendChild(cardElement);
+    });
+}
+
+function flipCard() {
+    if (lockBoard) return;
+    if (this === firstCard) return;
+
+    this.classList.add('flipped');
+    this.setAttribute('aria-label', 'Carta: ' + this.dataset.name);
+
+    if (!hasFlippedCard) {
+        hasFlippedCard = true;
+        firstCard = this;
+        return;
+    }
+
+    secondCard = this;
+    checkForMatch();
+}
+
+function checkForMatch() {
+    let isMatch = firstCard.dataset.name === secondCard.dataset.name;
+
+    isMatch ? disableCards() : unflipCards();
+}
+
+function disableCards() {
+    firstCard.removeEventListener('click', flipCard);
+    secondCard.removeEventListener('click', flipCard);
+    firstCard.classList.add('matched');
+    secondCard.classList.add('matched');
+    firstCard.disabled = secondCard.disabled = true;
+
+    resetBoard();
+    matches++;
+
+    if (matches === cardItems.length) {
+        winTimer = setTimeout(() => alert('¡Felicidades! Has ganado.'), 500);
+    }
+}
+
+function unflipCards() {
+    lockBoard = true;
+
+    flipTimer = setTimeout(() => {
+        firstCard.classList.remove('flipped');
+        secondCard.classList.remove('flipped');
+        for (const card of [firstCard, secondCard]) {
+            card.setAttribute('aria-label', 'Carta ' + ([...board.children].indexOf(card) + 1) + ', tapada');
+        }
+        resetBoard();
+    }, 1000);
+}
+
+function resetBoard() {
+    [hasFlippedCard, lockBoard] = [false, false];
+    [firstCard, secondCard] = [null, null];
+}
+
+function resetGame() {
+    clearTimeout(flipTimer);
+    clearTimeout(winTimer);
+    board.innerHTML = ''; // Limpiar el tablero
+    matches = 0;
+    resetBoard();
+    createBoard(); // Volver a crear y barajar
+}
+
+newGameBtn.addEventListener('click', resetGame);
+
+// Iniciar el juego
+createBoard();
+    </script>
+</body>
+</html>

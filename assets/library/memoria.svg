@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 560">
+ <defs>
+  <radialGradient id="bg" cx=".48" cy=".32" r=".8"><stop stop-color="#197b71"/><stop offset="1" stop-color="#092125"/></radialGradient>
+  <pattern id="stripe" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path fill="#7adde0" fill-opacity=".27" d="M0 0h12v24H0z"/></pattern>
+  <linearGradient id="paper" x2=".25" y2="1"><stop stop-color="#fffbe7"/><stop offset="1" stop-color="#e6cead"/></linearGradient>
+  <g id="star"><path d="m0-45 13 28 31 4-23 22 5 32-26-15-27 15 5-32-23-22 31-4Z" fill="#ec745d" stroke="#bd493f" stroke-width="3" stroke-linejoin="round"/><path d="m0-44 13 28 31 4-23 22-21-15Z" fill="#ff9c7e"/></g>
+ </defs>
+ <path fill="url(#bg)" d="M0 0h420v560H0z"/>
+ <circle cx="210" cy="237" r="144" fill="none" stroke="#a5edb6" stroke-opacity=".3" stroke-dasharray="3 10" stroke-width="2"/>
+ <g transform="translate(78 151) rotate(-15 72 102)"><rect x="7" y="11" width="151" height="207" rx="15" fill="#0b2022" opacity=".6"/><rect width="150" height="205" rx="14" fill="#138b8a" stroke="#a0edd5" stroke-width="3"/><rect x="10" y="10" width="130" height="185" rx="9" fill="url(#stripe)" stroke="#77d8c4" stroke-width="1.5"/></g>
+ <g transform="translate(191 139) rotate(12 75 105)"><rect x="9" y="12" width="151" height="207" rx="15" fill="#0b2022" opacity=".6"/><rect width="150" height="205" rx="14" fill="url(#paper)" stroke="#fff8df" stroke-width="3"/><rect x="10" y="10" width="130" height="185" rx="9" fill="none" stroke="#bc9e83" stroke-width="1.5"/><use href="#star" x="75" y="102"/></g>
+ <path d="M62 94h20m-10-10v20m259 261h24m-12-12v24m-24-265h15m-7-8v16" fill="none" stroke="#a5edb6" stroke-width="2.5" stroke-linecap="round" opacity=".66"/>
+</svg>
