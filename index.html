@@ -4,21 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#111318">
-<meta name="retro-games-version" content="2.3">
-<title>Retro Games | Biblioteca</title>
+<meta name="retro-games-version" content="2.4">
+<title>Retro Games</title>
 <style>
   * { box-sizing: border-box; }
   :root { color-scheme: dark; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #f5f5f7; background: #111318; }
   body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse at 75% 0%, #222736 0%, transparent 48rem), #111318; }
-  .bar { border-bottom: 1px solid #ffffff12; background: #17191f; }
-  .inner, main { max-width: 2160px; margin-inline: auto; padding-inline: clamp(10px, 1.65vw, 32px); }
-  .inner { min-height: 52px; display: flex; align-items: center; gap: 11px; font-weight: 800; letter-spacing: .025em; }
-  .mark svg { width: 18px; height: 18px; }
-  .mark { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid #435772; border-radius: 9px; background: #26334a; color: #9dcaff; }
+  main { max-width: 2160px; margin-inline: auto; padding-inline: clamp(10px, 1.65vw, 32px); }
   main { padding-block: clamp(15px, 2.1vw, 32px) 28px; }
   .intro { margin-bottom: clamp(12px, 1.4vw, 22px); }
-  h1 { margin: 4px 0 0; font-size: clamp(1.85rem, 3.1vw, 3rem); letter-spacing: -.04em; line-height: 1.07; }
-  .grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: clamp(9px, 1vw, 17px); }
+  h1 { margin: 0; text-align: center; font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: clamp(1.45rem, 5vw, 4.5rem); font-weight: 900; line-height: 1; letter-spacing: .1em; text-transform: uppercase; color: #fff4fc; text-shadow: 2px 2px 0 #e11e9f, -2px 0 0 #3ccbff, 0 0 32px #ec50d8a0; }
+  .grid { width: 91%; margin-inline: auto; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: clamp(9px, 1vw, 17px); }
   .game {
     position: relative; display: flex; align-items: end; isolation: isolate; overflow: hidden; aspect-ratio: 4/5;
     grid-column: span 2; min-width: 0; border: 1px solid #ffffff2b; border-radius: 10px; color: white; text-decoration: none;
@@ -44,7 +40,7 @@
     .game:last-child { grid-column: 2; }
   }
   @media (max-width: 600px) {
-    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid { width: 96%; grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .game { aspect-ratio: 3/4; }
     .game:last-child { grid-column: 1 / -1; width: calc((100% - 9px)/2); justify-self: center; }
   }
@@ -55,12 +51,9 @@
 </style>
 </head>
 <body>
-<header class="bar">
-  <div class="inner"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12c2 0 3 2 3 3l1 5c.3 2-1.7 3-3 2l-3-3H8l-3 3c-1.3 1-3.3 0-3-2l1-5c0-1 1-3 3-3Z"/><path d="M6 12h5m-2.5-2.5v5m6.5-1.5h.1m3-2h.1"/></svg></span>Retro Games</div>
-</header>
 <main>
   <div class="intro">
-    <h1>Biblioteca</h1>
+    <h1>Retro Games</h1>
   </div>
   <nav class="grid" aria-label="Elegí un juego">
     <a class="game" href="https://martinc2015.github.io/survivol/" aria-label="Jugar Survivol">
