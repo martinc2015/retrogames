@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 560">
+  <defs>
+    <radialGradient id="lit" cx=".52" cy=".33" r=".73"><stop stop-color="#356250"/><stop offset="1" stop-color="#0a1515"/></radialGradient>
+    <linearGradient id="gold" x2=".8" y2="1"><stop stop-color="#faf2cd"/><stop offset=".45" stop-color="#ddc58c"/><stop offset="1" stop-color="#8e6a45"/></linearGradient>
+    <pattern id="board" width="68" height="68" patternUnits="userSpaceOnUse"><path fill="#afc7a7" fill-opacity=".18" d="M0 0h34v34H0zM34 34h34v34H34z"/></pattern>
+  </defs>
+  <path fill="url(#lit)" d="M0 0H420V560H0z"/>
+  <circle cx="213" cy="227" r="153" fill="none" stroke="#a9d2ab" stroke-opacity=".2" stroke-width="1"/>
+  <circle cx="213" cy="227" r="137" fill="none" stroke="#a9d2ab" stroke-opacity=".3" stroke-dasharray="2 10" stroke-width="2"/>
+  <path fill="url(#board)" transform="translate(214 302) scale(1.36 .55) rotate(45)" d="M-136-136h272v272h-272z"/>
+  <ellipse cx="214" cy="410" rx="119" ry="24" fill="#061211" opacity=".56"/>
+  <g fill="url(#gold)" stroke="#feebba" stroke-width="2.2" stroke-linejoin="round">
+    <path d="M133 355c10-40 42-60 54-91-22 11-48 18-64-4l-15-24 16-20 53-50 5-48 35 17c48-7 89 17 99 78 9 55-13 110-32 142Z"/>
+    <path d="M131 357h156l13 22-10 19H129l-11-18zM127 401h166l12 11v13H114v-13z"/>
+  </g>
+  <path d="M189 155c46-15 86 3 101 44 11 38-1 91-21 132M191 258c5-13 7-25 6-40m-66 24 16-6" fill="none" stroke="#6c4c33" stroke-width="6" opacity=".68" stroke-linecap="round"/>
+  <path d="m178 200 21-10-9 16z" fill="#23372c"/>
+  <path d="M46 83h33m-16-16v33m249 18h27m-13-13v26M56 321h22m-11-11v22" stroke="#c5ddb4" stroke-opacity=".38" stroke-width="1.5"/>
+</svg>
